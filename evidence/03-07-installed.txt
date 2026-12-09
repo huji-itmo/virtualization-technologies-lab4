@@ -1,0 +1,4 @@
+vboxuser@lab4-clean:~$ curl -fsS http://127.0.0.1:8088/nextcloud/status.php; echo
+{"installed":true,"maintenance":false,"needsDbUpgrade":false,"version":"32.0.15.1","versionstring":"32.0.15","edition":"","productname":"Nextcloud","extendedSupport":false}
+vboxuser@lab4-clean:~$ lxc config get nextcloud limits.memory --project lab4-practice
+500MiB

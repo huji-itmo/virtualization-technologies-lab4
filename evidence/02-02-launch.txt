@@ -1,0 +1,18 @@
+vboxuser@lab4-clean:~$ for i in big medium small; do lxc launch ubuntu:24.04 "$i"; done
+Launching big
+Launching medium
+Launching small
+vboxuser@lab4-clean:~$ lxc list -c ns4
++--------+---------+----------------------+
+|  NAME  |  STATE  |         IPV4         |
++--------+---------+----------------------+
+| apache | RUNNING | 10.203.53.195 (eth0) |
++--------+---------+----------------------+
+| big    | RUNNING | 10.203.53.72 (eth0)  |
++--------+---------+----------------------+
+| chrome | STOPPED |                      |
++--------+---------+----------------------+
+| medium | RUNNING | 10.203.53.210 (eth0) |
++--------+---------+----------------------+
+| small  | RUNNING |                      |
++--------+---------+----------------------+

@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8088/nextcloud/index.php/login",
+  "title": "Войти – Nextcloud",
+  "page": "Nextcloud\nВход в Nextcloud\nУчётная запись или адрес эл. почты\nПароль\nЗапомнить меня\nВойти\nВойти с устройства\nЗабыли пароль?\n\nNextcloud – надёжный дом для всех ваших данных",
+  "passwordField": true
+}

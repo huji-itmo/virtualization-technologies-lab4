@@ -1,0 +1,12 @@
+-P FORWARD DROP
+-A FORWARD -j DOCKER-USER
+-A FORWARD -j DOCKER-FORWARD
+-N DOCKER-USER
+-A DOCKER-USER -i lxdbr0 -o enp1s0 -m conntrack --ctstate NEW,RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-USER -i enp1s0 -o lxdbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+200
+-N DOCKER-USER
+-A DOCKER-USER -i lxdbr4 -o enp1s0 -m conntrack --ctstate NEW,RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-USER -i enp1s0 -o lxdbr4 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-USER -i lxdbr0 -o enp1s0 -m conntrack --ctstate NEW,RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-USER -i enp1s0 -o lxdbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT

@@ -1,0 +1,13 @@
+vboxuser@lab4-clean:~$ set -e; for i in apache nextcloud mc demo; do lxc config set "$i" limits.memory=500MiB --project lab4-practice; done
+vboxuser@lab4-clean:~$ lxc list --project lab4-practice -c ns,limits.memory:RAM
++-----------+---------+--------+
+|   NAME    |  STATE  |  RAM   |
++-----------+---------+--------+
+| apache    | RUNNING | 500MiB |
++-----------+---------+--------+
+| demo      | RUNNING | 500MiB |
++-----------+---------+--------+
+| mc        | RUNNING | 500MiB |
++-----------+---------+--------+
+| nextcloud | RUNNING | 500MiB |
++-----------+---------+--------+

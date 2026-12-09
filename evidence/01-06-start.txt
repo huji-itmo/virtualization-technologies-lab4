@@ -1,0 +1,11 @@
+vboxuser@lab4-clean:~$ lxc start apache mc
+vboxuser@lab4-clean:~$ lxc list -c ns
++--------+---------+
+|  NAME  |  STATE  |
++--------+---------+
+| apache | RUNNING |
++--------+---------+
+| chrome | STOPPED |
++--------+---------+
+| mc     | RUNNING |
++--------+---------+

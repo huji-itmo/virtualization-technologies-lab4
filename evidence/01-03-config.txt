@@ -1,0 +1,29 @@
+vboxuser@lab4-clean:~$ lxc storage show My_GrigorevDavidVladimirovich_fs
+name: My_GrigorevDavidVladimirovich_fs
+description: ""
+driver: zfs
+status: Created
+config:
+  size: 5GB
+  source: /var/snap/lxd/common/lxd/disks/My_GrigorevDavidVladimirovich_fs.img
+  volatile.initial_source: /var/snap/lxd/common/lxd/disks/My_GrigorevDavidVladimirovich_fs.img
+  zfs.pool_name: My_GrigorevDavidVladimirovich_fs
+used_by:
+- /1.0/profiles/default
+locations:
+- none
+vboxuser@lab4-clean:~$ lxc network show lxdbr0
+name: lxdbr0
+description: ""
+type: bridge
+managed: true
+status: Created
+config:
+  ipv4.address: 10.203.53.1/24
+  ipv4.nat: "true"
+  ipv6.address: none
+used_by:
+- /1.0/profiles/default
+locations:
+- none
+project: default

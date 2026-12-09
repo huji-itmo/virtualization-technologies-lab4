@@ -1,0 +1,3 @@
+vboxuser@lab4-clean:~$ set -e; for i in apache nextcloud mc demo; do lxc launch ubuntu:24.04 "$i" --project lab4-practice; done
+Launching apache
+Error: Failed start validation for device "eth0": Instance DNS name "apache" already used on network

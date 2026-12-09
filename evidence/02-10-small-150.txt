@@ -1,0 +1,17 @@
+vboxuser@lab4-clean:~$ lxc exec small -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:            7941          50        7820           0          70        7891
+Swap:              0           0           0
+vboxuser@lab4-clean:~$ lxc config set small limits.memory=150MiB
+vboxuser@lab4-clean:~$ lxc config get small limits.memory
+150MiB
+vboxuser@lab4-clean:~$ lxc list small -c ns
++-------+---------+
+| NAME  |  STATE  |
++-------+---------+
+| small | RUNNING |
++-------+---------+
+vboxuser@lab4-clean:~$ lxc exec small -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:             150          50          29           0          70          99
+Swap:              0           0           0

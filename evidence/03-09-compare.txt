@@ -1,0 +1,6 @@
+vboxuser@lab4-clean:~$ lxc list --project lab4-practice -c nd,limits.memory:RAM -f csv
+apache,,500MiB
+demo,,500MiB
+mc,,500MiB
+nextcloud,,500MiB
+ui-demo,,500MiB

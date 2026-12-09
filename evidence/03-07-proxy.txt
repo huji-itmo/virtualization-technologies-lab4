@@ -1,0 +1,9 @@
+vboxuser@lab4-clean:~$ lxc config device add nextcloud web proxy listen=tcp:127.0.0.1:8088 connect=tcp:127.0.0.1:80 --project lab4-practice
+Device web added to nextcloud
+vboxuser@lab4-clean:~$ lxc config device show nextcloud --project lab4-practice
+web:
+  connect: tcp:127.0.0.1:80
+  listen: tcp:127.0.0.1:8088
+  type: proxy
+vboxuser@lab4-clean:~$ lxc config get nextcloud limits.memory --project lab4-practice
+500MiB

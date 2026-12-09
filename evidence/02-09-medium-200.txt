@@ -1,0 +1,17 @@
+vboxuser@lab4-clean:~$ lxc exec medium -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:            7941          51        7817           0          72        7889
+Swap:              0           0           0
+vboxuser@lab4-clean:~$ lxc config set medium limits.memory=200MiB
+vboxuser@lab4-clean:~$ lxc config get medium limits.memory
+200MiB
+vboxuser@lab4-clean:~$ lxc list medium -c ns
++--------+---------+
+|  NAME  |  STATE  |
++--------+---------+
+| medium | RUNNING |
++--------+---------+
+vboxuser@lab4-clean:~$ lxc exec medium -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:             200          51          76           0          72         148
+Swap:              0           0           0

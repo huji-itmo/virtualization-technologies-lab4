@@ -1,0 +1,33 @@
+vboxuser@lab4-clean:~$ lxc info medium
+Name: medium
+Status: RUNNING
+Type: container
+Architecture: x86_64
+PID: 10886
+Created: 2026/12/09 17:21 UTC
+Last Used: 2026/12/09 17:21 UTC
+
+Resources:
+  Processes: 47
+  Disk usage:
+    root: 3.81MiB
+  Disk total:
+    root: 0B
+  CPU usage:
+    CPU usage (in seconds): 7
+  Memory usage:
+    Memory (current): 146.94MiB
+  Network usage:
+    eth0:
+      Type: broadcast
+      State: UP
+      Host interface: veth88e32d21
+      MAC address: 00:16:3e:8e:07:a2
+      MTU: 1500
+      Bytes received: 2.54kB
+      Bytes sent: 1.63kB
+      Packets received: 21
+      Packets sent: 18
+      IP addresses:
+        inet:  10.203.53.210/24 (global)
+        inet6: fe80::216:3eff:fe8e:7a2/64 (link)

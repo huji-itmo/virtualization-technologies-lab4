@@ -1,0 +1,4 @@
+vboxuser@lab4-clean:~$ lxc exec big -- free -m
+               total        used        free      shared  buff/cache   available
+Mem:             300          75         163           0          61         224
+Swap:              0           0           0

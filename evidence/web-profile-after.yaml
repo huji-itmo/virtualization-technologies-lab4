@@ -1,0 +1,8 @@
+name: web-profile
+description: ""
+config:
+  limits.cpu: "1"
+  limits.memory: 256MiB
+devices: {}
+used_by: []
+project: default

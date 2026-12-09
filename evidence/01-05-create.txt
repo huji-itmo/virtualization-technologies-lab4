@@ -1,0 +1,16 @@
+vboxuser@lab4-clean:~$ lxc init ubuntu:24.04 apache
+Creating apache
+vboxuser@lab4-clean:~$ lxc init ubuntu:24.04 chrome
+Creating chrome
+vboxuser@lab4-clean:~$ lxc init ubuntu:24.04 mc
+Creating mc
+vboxuser@lab4-clean:~$ lxc list -c nst
++--------+---------+-----------+
+|  NAME  |  STATE  |   TYPE    |
++--------+---------+-----------+
+| apache | STOPPED | CONTAINER |
++--------+---------+-----------+
+| chrome | STOPPED | CONTAINER |
++--------+---------+-----------+
+| mc     | STOPPED | CONTAINER |
++--------+---------+-----------+

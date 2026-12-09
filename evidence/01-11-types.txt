@@ -1,0 +1,8 @@
+vboxuser@lab4-clean:~$ lxc list -c t
++-----------+
+|   TYPE    |
++-----------+
+| CONTAINER |
++-----------+
+| CONTAINER |
++-----------+

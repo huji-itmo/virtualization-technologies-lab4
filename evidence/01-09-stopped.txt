@@ -1,0 +1,6 @@
+vboxuser@lab4-clean:~$ lxc list status=STOPPED -c ns
++--------+---------+
+|  NAME  |  STATE  |
++--------+---------+
+| chrome | STOPPED |
++--------+---------+

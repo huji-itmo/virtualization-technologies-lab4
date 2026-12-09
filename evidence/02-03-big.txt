@@ -1,0 +1,80 @@
+vboxuser@lab4-clean:~$ lxc info big
+Name: big
+Status: RUNNING
+Type: container
+Architecture: x86_64
+PID: 10397
+Created: 2026/12/09 17:21 UTC
+Last Used: 2026/12/09 17:21 UTC
+
+Resources:
+  Processes: 46
+  Disk usage:
+    root: 2.48MiB
+  Disk total:
+    root: 0B
+  CPU usage:
+    CPU usage (in seconds): 6
+  Memory usage:
+    Memory (current): 147.81MiB
+  Network usage:
+    eth0:
+      Type: broadcast
+      State: UP
+      Host interface: veth19d710e8
+      MAC address: 00:16:3e:50:12:7f
+      MTU: 1500
+      Bytes received: 2.83kB
+      Bytes sent: 1.51kB
+      Packets received: 23
+      Packets sent: 16
+      IP addresses:
+        inet:  10.203.53.72/24 (global)
+        inet6: fe80::216:3eff:fe50:127f/64 (link)
+    lo:
+      Type: loopback
+      State: UP
+      MTU: 65536
+      Bytes received: 728B
+      Bytes sent: 728B
+      Packets received: 8
+      Packets sent: 8
+      IP addresses:
+        inet:  127.0.0.1/8 (local)
+        inet6: ::1/128 (local)
+vboxuser@lab4-clean:~$ lxc config show big --expanded
+architecture: x86_64
+config:
+  image.architecture: amd64
+  image.description: ubuntu 24.04 LTS (release)
+  image.label: release
+  image.os: ubuntu
+  image.release: noble
+  image.serial: "20261017"
+  image.type: squashfs
+  image.version: "24.04"
+  volatile.base_image: 12a0de07e1683f41b169af0612897eae462efdeb84322281e91724c97e32fe0d
+  volatile.cloud-init.instance-id: 91a0996f-5c37-4e0b-9cd7-dce6bd10855c
+  volatile.eth0.host_name: veth19d710e8
+  volatile.eth0.hwaddr: 00:16:3e:50:12:7f
+  volatile.idmap.base: "0"
+  volatile.idmap.current: '[{"Isuid":true,"Isgid":false,"Hostid":1000000,"Nsid":0,"Maprange":1000000000},{"Isuid":false,"Isgid":true,"Hostid":1000000,"Nsid":0,"Maprange":1000000000}]'
+  volatile.idmap.next: '[{"Isuid":true,"Isgid":false,"Hostid":1000000,"Nsid":0,"Maprange":1000000000},{"Isuid":false,"Isgid":true,"Hostid":1000000,"Nsid":0,"Maprange":1000000000}]'
+  volatile.last_state.idmap: '[]'
+  volatile.last_state.power: RUNNING
+  volatile.uuid: cb07d4b0-8f54-44ee-b2a3-6ad227e3bcb9
+  volatile.uuid.generation: cb07d4b0-8f54-44ee-b2a3-6ad227e3bcb9
+devices:
+  eth0:
+    name: eth0
+    network: lxdbr0
+    type: nic
+  root:
+    path: /
+    pool: My_GrigorevDavidVladimirovich_fs
+    type: disk
+ephemeral: false
+profiles:
+- default
+stateful: false
+description: ""

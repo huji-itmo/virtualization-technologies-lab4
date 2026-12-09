@@ -18,14 +18,6 @@
 #outline(title: [Содержание])
 #pagebreak()
 
-#let pending(body) = block(inset: (left: 0.6em), stroke: (left: 1pt + gray))[
-  #set text(size: 11pt)
-  #set par(justify: false, first-line-indent: 0pt)
-  #body
-]
-
-// После опытов замените блоки pending фактическим выводом и рисунками.
-// Пример вставки: #figure(image("screenshots/01-01-install.png", width: 95%), caption: [Установка LXD])
 
 = Цель работы
 
@@ -34,7 +26,7 @@
 CPU и RAM и развернуть приложения в контейнерах. Проверить создание
 экземпляра через веб-интерфейс и независимость скопированного профиля.
 
-#pending[Практическая часть ожидает выполнения. Команды и значения ниже описывают запланированные опыты.]
+
 
 = Ход работы
 
@@ -42,18 +34,30 @@ CPU и RAM и развернуть приложения в контейнера�
 
 === Подготовка стенда
 
-Для стенда предусмотрена Ubuntu VM. LXD устанавливается командой
+Стенд развёрнут в Ubuntu VM. LXD устанавливается командой
 `sudo snap install lxd`. Доступ к демону проверяется через `lxc list`,
 версия клиента выводится командой `lxc --version`.
 
 При инициализации через `lxd init` кластеризация и подключение к MAAS
-отключены в плане опыта. Требуются пул хранения размером 5 GB с именем
+отключены. Требуются пул хранения размером 5 GB с именем
 на основе ФИО и управляемый сетевой мост с NAT. Профили, сети и хранилища
 проверяются командами `lxc profile list`, `lxc network list` и
 `lxc storage list`. Параметры пула и моста уточняются командами
 `lxc storage show` и `lxc network show`.
 
-#pending[Вставить сведения об ОС и версии LXD, ответы инициализации, фактическое имя и драйвер пула, размер, имя моста и конфигурацию NAT. Добавить снимки команд и вывода.]
+Стенд работал на Ubuntu 24.04.5 LTS, LXD 6.10.3 LTS. Инициализация выполнена командой `lxd init --preseed` с пулом `My_GrigorevDavidVladimirovich_fs` на ZFS размером 5 GB. Мост `lxdbr0` получил адрес `10.203.53.1/24`. Включён NAT IPv4. На рисунке установки показан сохранённый вывод выполненной команды.
+
+#figure(image("screenshots/00-environment.png", width: 100%), caption: [ОС стенда, версия snap и свободное место])
+
+#figure(image("screenshots/01-01-install.png", width: 100%), caption: [Установка LXD из snap])
+
+#figure(image("screenshots/01-02-version.png", width: 100%), caption: [Ответ демона и версия клиента LXD])
+
+#figure(image("screenshots/01-03-config.png", width: 100%), caption: [Пул ZFS и мост с NAT])
+
+#figure(image("screenshots/01-03-init.png", width: 100%), caption: [Параметры инициализации LXD])
+
+#figure(image("screenshots/01-04-components.png", width: 100%), caption: [Профили, сети и пулы])
 
 === Создание, фильтрация и удаление экземпляров
 
@@ -65,7 +69,21 @@ Apache и MC запускаются командой `lxc start apache mc`. В �
 Для удаления MC используются `lxc stop mc` и `lxc delete mc`, затем
 проверяется обновлённый список.
 
-#pending[Вставить снимки создания, запуска, общего списка, фильтрации, удаления MC и вывода типов. Привести наблюдавшиеся состояния и адреса.]
+При создании все три контейнера находились в состоянии STOPPED. После запуска Apache и MC перешли в RUNNING, Chrome остался остановленным. DHCP выдал Apache адрес `10.203.53.195`, а MC — `10.203.53.127`. IPv6 на мосту не настроен. Фильтр остановленных экземпляров вернул Chrome. После удаления MC в списке остались Apache и Chrome, оба с типом CONTAINER.
+
+#figure(image("screenshots/01-05-create.png", width: 100%), caption: [Создание трёх остановленных контейнеров])
+
+#figure(image("screenshots/01-06-start.png", width: 100%), caption: [Запуск Apache и MC])
+
+#figure(image("screenshots/01-07-list.png", width: 100%), caption: [Общий список с состояниями и адресами])
+
+#figure(image("screenshots/01-08-ips.png", width: 100%), caption: [Только столбцы IPv4 и IPv6])
+
+#figure(image("screenshots/01-09-stopped.png", width: 100%), caption: [Список остановленных экземпляров])
+
+#figure(image("screenshots/01-10-delete.png", width: 100%), caption: [Удаление MC и проверка списка])
+
+#figure(image("screenshots/01-11-types.png", width: 100%), caption: [Столбец типа экземпляра])
 
 == Конфигурация и выполнение команд
 
@@ -80,7 +98,33 @@ Apache и MC запускаются командой `lxc start apache mc`. В �
 Значения проверяются через `lxc config get`. После запуска команда
 `lxc exec big -- free -m` показывает объём памяти изнутри контейнера.
 
-#pending[Вставить список экземпляров, сведения о каждом, состояния Big до и после запуска, значения лимитов и вывод free. Указать фактический объём памяти.]
+Big был остановлен, получил лимит 2 CPU и 300 MiB RAM и снова запущен. Внутри экземпляра `free -m` показала 300 MiB в столбце общего объёма памяти.
+
+#figure(image("screenshots/02-01-check.png", width: 100%), caption: [Проверка LXD перед опытом с лимитами])
+
+#figure(image("screenshots/02-02-launch.png", width: 100%), caption: [Запуск Big, Medium и Small])
+
+#figure(image("screenshots/02-03-big-info.png", width: 100%), caption: [Сведения])
+
+#figure(image("screenshots/02-03-big.png", width: 100%), caption: [Развёрнутая конфигурация Big])
+
+#figure(image("screenshots/02-03-medium-info.png", width: 100%), caption: [Сведения])
+
+#figure(image("screenshots/02-03-medium.png", width: 100%), caption: [Развёрнутая конфигурация Medium])
+
+#figure(image("screenshots/02-03-small-info.png", width: 100%), caption: [Сведения])
+
+#figure(image("screenshots/02-03-small.png", width: 100%), caption: [Развёрнутая конфигурация Small])
+
+#figure(image("screenshots/02-04-stop.png", width: 100%), caption: [Остановка Big])
+
+#figure(image("screenshots/02-05-cpu.png", width: 100%), caption: [Лимит CPU контейнера Big])
+
+#figure(image("screenshots/02-06-memory.png", width: 100%), caption: [Лимит RAM контейнера Big])
+
+#figure(image("screenshots/02-07-start.png", width: 100%), caption: [Запуск Big после изменения лимитов])
+
+#figure(image("screenshots/02-08-free.png", width: 100%), caption: [Показания free внутри Big])
 
 === Изменение RAM работающих контейнеров
 
@@ -90,7 +134,13 @@ Apache и MC запускаются командой `lxc start apache mc`. В �
 с двумя последовательными значениями, 150 MiB и 800 MiB. При каждом
 изменении сравниваются значение в конфигурации LXD и показания `top`.
 
-#pending[Вставить три снимка с обоими терминалами. Указать значения до и после каждого изменения, состояние экземпляров и возможные расхождения с показаниями top.]
+Контейнеры оставались в состоянии RUNNING. Общий объём памяти по выводу `free -m` до и после изменений: Medium: 7941 → 200 MiB, Small: 7941 → 150 MiB, Small: 150 → 800 MiB. Показания `top` зафиксированы одновременно с настройкой.
+
+#figure(image("screenshots/02-09-medium-200.png", width: 100%), caption: [Изменение RAM работающего Medium до 200 MiB])
+
+#figure(image("screenshots/02-10-small-150.png", width: 100%), caption: [Изменение RAM работающего Small до 150 MiB])
+
+#figure(image("screenshots/02-10-small-800.png", width: 100%), caption: [Изменение RAM работающего Small до 800 MiB])
 
 === Описание и переименование Small
 
@@ -99,19 +149,41 @@ Apache и MC запускаются командой `lxc start apache mc`. В �
 переименовывает экземпляр. Итоговый список показывает имена, состояния
 и описания.
 
-#pending[Вставить снимки изменения описания, остановки, переименования и итогового списка. Проверить, сохранились ли описание и лимит RAM.]
+После переименования в `bigbig` контейнер остался остановленным. Сохранились описание «Проверка изменения лимита RAM» и лимит 800 MiB.
+
+#figure(image("screenshots/02-11-description.png", width: 100%), caption: [Описание экземпляра Small])
+
+#figure(image("screenshots/02-12-stop.png", width: 100%), caption: [Остановка Small])
+
+#figure(image("screenshots/02-13-rename.png", width: 100%), caption: [Переименование Small в BigBig])
+
+#figure(image("screenshots/02-14-list.png", width: 100%), caption: [Итоговый список с сохранённым описанием])
 
 == Практическое применение
 
 === Подготовка проекта и ограничение памяти
 
-Для практической части предусмотрен отдельный проект LXD
+Для практической части создан отдельный проект LXD
 `lab4-practice`. Он позволяет создать Apache с тем же именем, что и в
 первой части. В задании указаны четыре экземпляра и перечислены три
-имени. В плане четвёртому экземпляру присвоено имя `demo`. Для Apache,
+имени. Четвёртому экземпляру присвоено имя `demo`. Для Apache,
 Nextcloud, MC и Demo устанавливается `limits.memory=500MiB`.
 
-#pending[Вставить проверку LXD, сведения о проекте, список четырёх экземпляров с IP-адресами и проверку лимита RAM каждого экземпляра.]
+Проект наследовал профиль по умолчанию. При попытке запустить второй Apache на том же мосту LXD сообщил о конфликте DNS-имён. Остановка первого Apache сохранила резервирование имени. Для практической части создан мост `lxdbr4` с NAT и профиль `practice-net`, который заменил сетевое устройство профиля `default`. Политика FORWARD DROP от установленного Docker блокировала выход из контейнеров. Адресная трансляция работала после разрешения исходящего и ответного трафика обоих мостов в `DOCKER-USER`. Четыре контейнера перешли в RUNNING с лимитом 500 MiB у каждого. Выданные мостом адреса `apache` — `10.41.169.191`, `demo` — `10.41.169.199`, `mc` — `10.41.169.22`, `nextcloud` — `10.41.169.203`.
+
+#figure(image("screenshots/03-01-project.png", width: 100%), caption: [Проект практической части и его профиль])
+
+#figure(image("screenshots/03-02-dns-conflict.png", width: 100%), caption: [Конфликт имён Apache на общем мосту])
+
+#figure(image("screenshots/03-02-recovery.png", width: 100%), caption: [Повторный запуск на общем мосту после остановки первого Apache])
+
+#figure(image("screenshots/03-02-isolated-network.png", width: 100%), caption: [Мост lxdbr4 и сетевой профиль для практической части])
+
+#figure(image("screenshots/03-02-launch.png", width: 100%), caption: [Запуск четырёх экземпляров практической части])
+
+#figure(image("screenshots/03-03-list.png", width: 100%), caption: [Состояния и IP-адреса четырёх экземпляров])
+
+#figure(image("screenshots/03-04-memory.png", width: 100%), caption: [Лимит 500 MiB у каждого экземпляра])
 
 === Веб-сервер Apache2
 
@@ -120,16 +192,30 @@ Nextcloud, MC и Demo устанавливается `limits.memory=500MiB`.
 HTML-страница содержит ФИО «Григорьев Давид Владимирович». Доступ
 проверяется в браузере по IP-адресу контейнера.
 
-#pending[Вставить результат установки и общий снимок страницы, адресной строки браузера и терминала со списком контейнеров и IP-адресами. Указать фактический адрес страницы текстом.]
+Служба Apache2 вернула состояние `active`. В браузере по адресу `http://10.41.169.191/` открылась стартовая страница с ФИО. Доступ к сети контейнеров из браузера хоста обеспечивал туннель к Ubuntu VM.
+
+#figure(image("screenshots/03-05-apache.png", width: 100%), caption: [Установка Apache2 и состояние службы])
+
+#figure(image("screenshots/03-06-apache-page.png", width: 100%), caption: [Страница с ФИО, адрес и IP-адреса контейнеров])
 
 === Nextcloud и проброс порта
 
 Устройство LXD типа `proxy` направляет подключения с порта 8088 на
 HTTP-порт 80 внутри контейнера Nextcloud. Для учебного экземпляра
-предусмотрены Apache, PHP и SQLite. Установка проверяется по HTTP через
+использованы Apache, PHP и SQLite. Установка проверяется по HTTP через
 проброшенный порт, после настройки открывается страница входа.
 
-#pending[Указать версию Nextcloud, фактические адреса и порты, результат проверки установки и лимита памяти. Вставить снимок страницы входа с адресной строкой.]
+Nextcloud 32.0.15 установлен с SQLite. Контейнер сохранил лимит 500 MiB. Устройство `proxy` слушало порт 8088 на loopback Ubuntu VM, а браузер хоста обращался к нему через SSH-перенаправление. Запрос к `status.php` вернул `installed: true`. Страница входа открылась по адресу `http://127.0.0.1:8088/nextcloud/index.php/login`. После входа под учебной учётной записью открылась панель Nextcloud.
+
+#figure(image("screenshots/03-07-proxy.png", width: 100%), caption: [Проброс порта 8088 на порт 80 контейнера Nextcloud])
+
+#figure(image("screenshots/03-07-install.png", width: 100%), caption: [Установка Nextcloud и проверка HTTP])
+
+#figure(image("screenshots/03-07-installed.png", width: 100%), caption: [Проверка установленного Nextcloud через проброшенный порт])
+
+#figure(image("screenshots/03-07-nextcloud-login.png", width: 100%), caption: [Страница аутентификации Nextcloud])
+
+#figure(image("screenshots/03-07-dashboard.png", width: 100%), caption: [Панель Nextcloud после входа под учебной учётной записью])
 
 === Midnight Commander
 
@@ -137,7 +223,11 @@ Midnight Commander устанавливается в MC и запускаетс�
 `lxc exec mc --project lab4-practice -- mc`. Для демонстрации используется
 двухпанельный режим в графическом терминале.
 
-#pending[Вставить снимок установки или проверки версии и кадр работающего двухпанельного интерфейса.]
+MC запущен внутри контейнера через графический терминал Konsole. На экране видны две панели файлового менеджера.
+
+#figure(image("screenshots/03-08-install.png", width: 100%), caption: [Установка и версия Midnight Commander])
+
+#figure(image("screenshots/03-08-mc.png", width: 100%), caption: [Две панели Midnight Commander в графическом терминале])
 
 === Веб-интерфейс LXD
 
@@ -147,7 +237,15 @@ Midnight Commander устанавливается в MC и запускаетс�
 сравниваются с CLI, например по настройке состава столбцов, сочетанию
 фильтров и экспорту списка в CSV.
 
-#pending[Указать версию LXD и способ входа, вставить снимки формы создания и результата. Описать проверенные ограничения UI на конкретных примерах.]
+Интерфейс LXD UI 0.23.1 открыт по HTTPS через локальный SSH-туннель с начальной ссылкой доступа. Ссылка действует 24 часа. В проекте `lab4-practice` через браузер создан экземпляр `ui-demo`. Имя, состояние, тип и лимит подтверждены через CLI. На проверенном экране списка экземпляров UI предоставляет стандартные поля таблицы и фильтры. Для выгрузки CSV с произвольным набором полей использована команда `lxc list -c nd,limits.memory:RAM -f csv`.
+
+#figure(image("screenshots/03-09-https.png", width: 100%), caption: [Локальный HTTPS-адрес веб-интерфейса LXD])
+
+#figure(image("screenshots/03-09-create.png", width: 100%), caption: [Создание экземпляра в веб-интерфейсе LXD])
+
+#figure(image("screenshots/03-09-result.png", width: 100%), caption: [Контейнер, созданный в браузере, и подтверждение через CLI])
+
+#figure(image("screenshots/03-09-compare.png", width: 100%), caption: [Сравнение таблицы интерфейса и произвольных столбцов CSV в CLI])
 
 = Контрольные вопросы
 
@@ -239,7 +337,7 @@ UID хоста. В привилегированном контейнере та�
 
 = Вывод
 
-#pending[После выполнения кратко описать проверенные результаты: запуск и удаление контейнеров, изменение памяти на ходу, доступность приложений, создание экземпляра в UI и сравнение профилей. Зафиксировать обнаруженные ограничения стенда.]
+На стенде проверены создание, запуск и удаление контейнеров, управление памятью остановленного и работающего экземпляров и переименование. Apache2 и Nextcloud открылись в браузере, Midnight Commander запустился в графическом терминале. Через веб-интерфейс создан контейнер. Изменения в копии профиля проверены сравнением с исходной конфигурацией.
 
 = Дополнительное задание. Копирование профиля
 
@@ -247,14 +345,20 @@ UID хоста. В привилегированном контейнере та�
 копии и проверить сохранность исходного профиля. Перед копированием
 сохраняется конфигурация `web-profile`. После команды
 `lxc profile copy web-profile db-profile` новые лимиты задаются через
-`lxc profile set db-profile`. Для нового учебного профиля предложены
+`lxc profile set db-profile`. В опыте использованы
 1 CPU и 256 MiB у оригинала и 2 CPU и 512 MiB у копии.
 
 Оригинал повторно выводится через `lxc profile show web-profile`.
 Два вывода сравниваются командой `diff -u`. Код 0 и пустой вывод
 означают, что конфигурация оригинала осталась прежней.
 
-#pending[Вставить конфигурацию до копирования, подтверждение лимитов копии и результат сравнения оригинала. Привести фактические лимиты обоих профилей.]
+У исходного `web-profile` сохранены 1 CPU и 256 MiB RAM. Профилю `db-profile` назначены 2 CPU и 512 MiB RAM. Сравнение исходного профиля до и после вернуло код 0 и не вывело различий.
+
+#figure(image("screenshots/04-01-web-profile-before.png", width: 100%), caption: [Исходные лимиты профиля web-profile])
+
+#figure(image("screenshots/04-02-db-profile.png", width: 100%), caption: [Создание копии и изменение лимитов db-profile])
+
+#figure(image("screenshots/04-03-web-profile-unchanged.png", width: 100%), caption: [Сравнение оригинала до и после изменения копии])
 
 /*
 Пошаговое выполнение и перечень снимков
@@ -547,7 +651,7 @@ lxc list -c ns4d
 
 ### 3.1. Проверить LXD и создать отдельный проект
 
-Проект `lab4-practice` позволяет повторно использовать имя Apache и наследовать образы и профиль проекта `default`. Все команды ниже указывают проект явно.
+Проект `lab4-practice` наследует образы и профили проекта `default`. Общий мост резервирует DNS-имя экземпляра даже после его остановки. Чтобы запустить второй Apache, выделите практической части мост `lxdbr4` и добавьте профиль `practice-net` после `default`. Все команды для экземпляров ниже указывают проект явно.
 
 ```bash
 lxc --version
@@ -555,9 +659,13 @@ lxc project create lab4-practice --config features.images=false --config feature
 lxc project show lab4-practice
 lxc profile show default --project lab4-practice
 lxc list --project lab4-practice
+lxc network create lxdbr4 ipv4.address=auto ipv4.nat=true ipv6.address=none
+lxc profile create practice-net
+lxc profile device add practice-net eth0 nic name=eth0 network=lxdbr4
+lxc network show lxdbr4
 ```
 
-**Снимок `03-01-project.png`.** Версия, параметры проекта, доступный профиль и пустой список.
+**Снимки `03-01-project.png` и `03-02-isolated-network.png`.** Версия, параметры проекта, доступный профиль и пустой список.
 
 [Настройка проектов LXD](https://canonical.com/lxd/docs/latest/howto/projects_create/)
 
@@ -567,7 +675,7 @@ lxc list --project lab4-practice
 
 ```bash
 for instance in apache nextcloud mc demo; do
-  lxc launch ubuntu:24.04 "$instance" --project lab4-practice
+  lxc launch ubuntu:24.04 "$instance" --project lab4-practice -p default -p practice-net
 done
 ```
 
@@ -650,7 +758,7 @@ nc_archive="nextcloud-${nc_version}.tar.bz2"
 nc_url="https://download.nextcloud.com/server/releases"
 curl -fLO "$nc_url/$nc_archive"
 curl -fLO "$nc_url/$nc_archive.sha256"
-sha256sum -c "$nc_archive.sha256"
+grep -F "  $nc_archive" "$nc_archive.sha256" | sha256sum -c -
 ```
 
 ```bash
@@ -691,10 +799,10 @@ lxc exec mc --project lab4-practice -- mc --version
 ```bash
 lxc config set core.https_address 127.0.0.1:8443
 lxc config get core.https_address
-snap get lxd ui.enable
+sudo snap get lxd ui.enable
 ```
 
-Если `ui.enable` выключен, выполните `sudo snap set lxd ui.enable=true` и снова проверьте параметр. Перейдите на `https://127.0.0.1:8443`. Для учебной VM с самоподписанным сертификатом сверяйте адрес и сертификат своего стенда. Пройдите шаги UI по установке клиентского сертификата и подключению. Если UI запрашивает токен доверия, создайте его командой `lxc config trust add ui-lab4` и вставьте в UI вне кадра. Если установленная версия предлагает начальную ссылку и в справке `lxd init --help` есть соответствующий флаг, доступ можно начать с `lxd init --ui-initial-access-link`. Используйте инструкцию для установленной версии.
+Если `ui.enable` выключен, выполните `sudo snap set lxd ui.enable=true` и снова проверьте параметр. Перейдите на `https://127.0.0.1:8443`. Для учебной VM с самоподписанным сертификатом сверяйте адрес и сертификат своего стенда. Пройдите шаги UI по установке клиентского сертификата и подключению. Если UI запрашивает токен доверия, создайте его командой `lxc config trust add --name ui-lab4` и вставьте в UI вне кадра. Если установленная версия предлагает начальную ссылку и в справке `lxd init --help` есть соответствующий флаг, доступ можно начать с `lxd init --ui-initial-access-link`. Используйте инструкцию для установленной версии.
 
 В UI выберите проект `lab4-practice`, откройте список экземпляров, нажмите **Create instance**, выберите **Container** и Ubuntu 24.04, задайте имя `ui-demo` и создайте экземпляр. Запустите его через UI, если он остался остановленным. Установите лимит в UI либо выполните в терминале:
 

@@ -1,0 +1,3 @@
+vboxuser@lab4-clean:~$ lxc move small bigbig
+vboxuser@lab4-clean:~$ lxc config get bigbig limits.memory
+800MiB

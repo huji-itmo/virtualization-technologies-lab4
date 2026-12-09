@@ -1,0 +1,24 @@
+vboxuser@lab4-clean:~$ lxc network create lxdbr4 ipv4.address=auto ipv4.nat=true ipv6.address=none
+Network lxdbr4 created
+vboxuser@lab4-clean:~$ lxc profile create practice-net
+Profile practice-net created
+vboxuser@lab4-clean:~$ lxc profile device add practice-net eth0 nic name=eth0 network=lxdbr4
+Device eth0 added to practice-net
+vboxuser@lab4-clean:~$ lxc profile add apache practice-net --project lab4-practice
+Profile practice-net added to apache
+vboxuser@lab4-clean:~$ lxc network show lxdbr4
+name: lxdbr4
+description: ""
+type: bridge
+managed: true
+status: Created
+config:
+  ipv4.address: 10.41.169.1/24
+  ipv4.nat: "true"
+  ipv6.address: none
+used_by:
+- /1.0/instances/apache?project=lab4-practice
+- /1.0/profiles/practice-net
+locations:
+- none
+project: default

@@ -1,0 +1,24 @@
+vboxuser@lab4-clean:~$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+vboxuser@lab4-clean:~$ snap version
+snap          2.77.1+ubuntu24.04
+snapd         2.77.1+ubuntu24.04
+series        16
+ubuntu        24.04
+kernel        6.8.0-147-generic
+architecture  amd64
+vboxuser@lab4-clean:~$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        43G  9.8G   33G  23% /

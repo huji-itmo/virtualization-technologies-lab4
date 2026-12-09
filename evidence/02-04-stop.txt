@@ -1,0 +1,15 @@
+vboxuser@lab4-clean:~$ lxc stop big
+vboxuser@lab4-clean:~$ lxc list -c ns
++--------+---------+
+|  NAME  |  STATE  |
++--------+---------+
+| apache | RUNNING |
++--------+---------+
+| big    | STOPPED |
++--------+---------+
+| chrome | STOPPED |
++--------+---------+
+| medium | RUNNING |
++--------+---------+
+| small  | RUNNING |
++--------+---------+

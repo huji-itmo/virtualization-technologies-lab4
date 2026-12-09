@@ -1,0 +1,10 @@
+vboxuser@lab4-clean:~$ lxc stop mc
+vboxuser@lab4-clean:~$ lxc delete mc
+vboxuser@lab4-clean:~$ lxc list -c ns
++--------+---------+
+|  NAME  |  STATE  |
++--------+---------+
+| apache | RUNNING |
++--------+---------+
+| chrome | STOPPED |
++--------+---------+

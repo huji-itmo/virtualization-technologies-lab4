@@ -1,0 +1,5 @@
+vboxuser@lab4-clean:~$ lxc start apache --project lab4-practice
+vboxuser@lab4-clean:~$ set -e; for i in nextcloud mc demo; do lxc launch ubuntu:24.04 "$i" --project lab4-practice -p default -p practice-net; done
+Launching nextcloud
+Launching mc
+Launching demo

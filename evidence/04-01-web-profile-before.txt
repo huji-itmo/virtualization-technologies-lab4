@@ -1,0 +1,12 @@
+vboxuser@lab4-clean:~$ lxc profile create web-profile --project default
+Profile web-profile created
+vboxuser@lab4-clean:~$ lxc profile set web-profile limits.cpu=1 limits.memory=256MiB --project default
+vboxuser@lab4-clean:~$ lxc profile show web-profile --project default | tee ~/web-profile-before.yaml
+name: web-profile
+description: ""
+config:
+  limits.cpu: "1"
+  limits.memory: 256MiB
+devices: {}
+used_by: []
+project: default

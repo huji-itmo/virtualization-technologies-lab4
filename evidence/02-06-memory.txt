@@ -1,0 +1,3 @@
+vboxuser@lab4-clean:~$ lxc config set big limits.memory=300MiB
+vboxuser@lab4-clean:~$ lxc config get big limits.memory
+300MiB

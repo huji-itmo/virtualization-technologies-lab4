@@ -286,7 +286,7 @@ lxc list -c ns4d
 
 ### 3.1. Проверить LXD и создать отдельный проект
 
-Проект `lab4-practice` позволяет повторно использовать имя Apache и наследовать образы и профиль проекта `default`. Все команды ниже указывают проект явно.
+Проект `lab4-practice` наследует образы и профили проекта `default`. Общий мост резервирует DNS-имя экземпляра даже после его остановки. Чтобы запустить второй Apache, выделите практической части мост `lxdbr4` и добавьте профиль `practice-net` после `default`. Все команды для экземпляров ниже указывают проект явно.
 
 ```bash
 lxc --version
@@ -294,9 +294,13 @@ lxc project create lab4-practice --config features.images=false --config feature
 lxc project show lab4-practice
 lxc profile show default --project lab4-practice
 lxc list --project lab4-practice
+lxc network create lxdbr4 ipv4.address=auto ipv4.nat=true ipv6.address=none
+lxc profile create practice-net
+lxc profile device add practice-net eth0 nic name=eth0 network=lxdbr4
+lxc network show lxdbr4
 ```
 
-**Снимок `03-01-project.png`.** Версия, параметры проекта, доступный профиль и пустой список.
+**Снимки `03-01-project.png` и `03-02-isolated-network.png`.** Версия, параметры проекта, доступный профиль и пустой список.
 
 [Настройка проектов LXD](https://canonical.com/lxd/docs/latest/howto/projects_create/)
 
@@ -306,7 +310,7 @@ lxc list --project lab4-practice
 
 ```bash
 for instance in apache nextcloud mc demo; do
-  lxc launch ubuntu:24.04 "$instance" --project lab4-practice
+  lxc launch ubuntu:24.04 "$instance" --project lab4-practice -p default -p practice-net
 done
 ```
 
@@ -389,7 +393,7 @@ nc_archive="nextcloud-${nc_version}.tar.bz2"
 nc_url="https://download.nextcloud.com/server/releases"
 curl -fLO "$nc_url/$nc_archive"
 curl -fLO "$nc_url/$nc_archive.sha256"
-sha256sum -c "$nc_archive.sha256"
+grep -F "  $nc_archive" "$nc_archive.sha256" | sha256sum -c -
 ```
 
 ```bash
@@ -430,10 +434,10 @@ lxc exec mc --project lab4-practice -- mc --version
 ```bash
 lxc config set core.https_address 127.0.0.1:8443
 lxc config get core.https_address
-snap get lxd ui.enable
+sudo snap get lxd ui.enable
 ```
 
-Если `ui.enable` выключен, выполните `sudo snap set lxd ui.enable=true` и снова проверьте параметр. Перейдите на `https://127.0.0.1:8443`. Для учебной VM с самоподписанным сертификатом сверяйте адрес и сертификат своего стенда. Пройдите шаги UI по установке клиентского сертификата и подключению. Если UI запрашивает токен доверия, создайте его командой `lxc config trust add ui-lab4` и вставьте в UI вне кадра. Если установленная версия предлагает начальную ссылку и в справке `lxd init --help` есть соответствующий флаг, доступ можно начать с `lxd init --ui-initial-access-link`. Используйте инструкцию для установленной версии.
+Если `ui.enable` выключен, выполните `sudo snap set lxd ui.enable=true` и снова проверьте параметр. Перейдите на `https://127.0.0.1:8443`. Для учебной VM с самоподписанным сертификатом сверяйте адрес и сертификат своего стенда. Пройдите шаги UI по установке клиентского сертификата и подключению. Если UI запрашивает токен доверия, создайте его командой `lxc config trust add --name ui-lab4` и вставьте в UI вне кадра. Если установленная версия предлагает начальную ссылку и в справке `lxd init --help` есть соответствующий флаг, доступ можно начать с `lxd init --ui-initial-access-link`. Используйте инструкцию для установленной версии.
 
 В UI выберите проект `lab4-practice`, откройте список экземпляров, нажмите **Create instance**, выберите **Container** и Ubuntu 24.04, задайте имя `ui-demo` и создайте экземпляр. Запустите его через UI, если он остался остановленным. Установите лимит в UI либо выполните в терминале:
 

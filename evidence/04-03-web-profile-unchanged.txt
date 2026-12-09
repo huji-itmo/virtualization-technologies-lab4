@@ -1,0 +1,11 @@
+vboxuser@lab4-clean:~$ lxc profile show web-profile --project default | tee ~/web-profile-after.yaml
+name: web-profile
+description: ""
+config:
+  limits.cpu: "1"
+  limits.memory: 256MiB
+devices: {}
+used_by: []
+project: default
+vboxuser@lab4-clean:~$ diff -u ~/web-profile-before.yaml ~/web-profile-after.yaml; rc=$?; echo "diff exit=$rc"; exit "$rc"
+diff exit=0

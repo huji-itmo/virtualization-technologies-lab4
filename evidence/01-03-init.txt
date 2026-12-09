@@ -1,0 +1,27 @@
+vboxuser@lab4-clean:~$ cat lab4-preseed.yaml; lxd init --preseed < lab4-preseed.yaml
+config: {}
+networks:
+  - name: lxdbr0
+    type: bridge
+    config:
+      ipv4.address: auto
+      ipv4.nat: "true"
+      ipv6.address: none
+storage_pools:
+  - name: My_GrigorevDavidVladimirovich_fs
+    driver: zfs
+    config:
+      size: 5GB
+profiles:
+  - name: default
+    devices:
+      eth0:
+        type: nic
+        name: eth0
+        network: lxdbr0
+      root:
+        type: disk
+        path: /
+        pool: My_GrigorevDavidVladimirovich_fs
+projects: []
+cluster: null

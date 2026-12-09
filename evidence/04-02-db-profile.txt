@@ -1,0 +1,11 @@
+vboxuser@lab4-clean:~$ lxc profile copy web-profile db-profile --project default
+vboxuser@lab4-clean:~$ lxc profile set db-profile limits.cpu=2 limits.memory=512MiB --project default
+vboxuser@lab4-clean:~$ lxc profile show db-profile --project default
+name: db-profile
+description: ""
+config:
+  limits.cpu: "2"
+  limits.memory: 512MiB
+devices: {}
+used_by: []
+project: default

@@ -1,0 +1,37 @@
+vboxuser@lab4-clean:~$ lxc --version
+6.10.3 LTS
+vboxuser@lab4-clean:~$ lxc project create lab4-practice -c features.images=false -c features.profiles=false
+Project lab4-practice created
+vboxuser@lab4-clean:~$ lxc project show lab4-practice
+name: lab4-practice
+description: ""
+config:
+  features.images: "false"
+  features.profiles: "false"
+  features.storage.buckets: "true"
+  features.storage.volumes: "true"
+used_by: []
+vboxuser@lab4-clean:~$ lxc profile show default --project lab4-practice
+name: default
+description: Default LXD profile
+config: {}
+devices:
+  eth0:
+    name: eth0
+    network: lxdbr0
+    type: nic
+  root:
+    path: /
+    pool: My_GrigorevDavidVladimirovich_fs
+    type: disk
+used_by:
+- /1.0/instances/apache
+- /1.0/instances/chrome
+- /1.0/instances/big
+- /1.0/instances/medium
+- /1.0/instances/bigbig
+project: default
+vboxuser@lab4-clean:~$ lxc list --project lab4-practice
++------+-------+------+------+------+-----------+
+| NAME | STATE | IPV4 | IPV6 | TYPE | SNAPSHOTS |
++------+-------+------+------+------+-----------+

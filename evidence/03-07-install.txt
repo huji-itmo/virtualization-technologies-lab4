@@ -1,0 +1,20 @@
+vboxuser@lab4-clean:~$ lxc file push lab4-nextcloud-install nextcloud/tmp/lab4-nextcloud-install --project lab4-practice
+vboxuser@lab4-clean:~$ lxc exec nextcloud --project lab4-practice -- bash /tmp/lab4-nextcloud-install
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+nextcloud-32.0.15.tar.bz2: OK
+Enabling module rewrite.
+Enabling module headers.
+Module env already enabled
+Module dir already enabled
+Module mime already enabled
+To activate the new configuration, you need to run:
+  systemctl restart apache2
+active
+PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)
+vboxuser@lab4-clean:~$ curl -fsS http://127.0.0.1:8088/nextcloud/status.php
+{"installed":false,"maintenance":false,"needsDbUpgrade":false,"version":"32.0.15.1","versionstring":"32.0.15","edition":"","productname":"Nextcloud","extendedSupport":false}

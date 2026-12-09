@@ -1,0 +1,33 @@
+vboxuser@lab4-clean:~$ lxc info big
+Name: big
+Status: RUNNING
+Type: container
+Architecture: x86_64
+PID: 10397
+Created: 2026/12/09 17:21 UTC
+Last Used: 2026/12/09 17:21 UTC
+
+Resources:
+  Processes: 46
+  Disk usage:
+    root: 2.48MiB
+  Disk total:
+    root: 0B
+  CPU usage:
+    CPU usage (in seconds): 6
+  Memory usage:
+    Memory (current): 147.81MiB
+  Network usage:
+    eth0:
+      Type: broadcast
+      State: UP
+      Host interface: veth19d710e8
+      MAC address: 00:16:3e:50:12:7f
+      MTU: 1500
+      Bytes received: 2.83kB
+      Bytes sent: 1.51kB
+      Packets received: 23
+      Packets sent: 16
+      IP addresses:
+        inet:  10.203.53.72/24 (global)
+        inet6: fe80::216:3eff:fe50:127f/64 (link)

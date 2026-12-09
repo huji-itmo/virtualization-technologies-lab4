@@ -1,0 +1,7 @@
+vboxuser@lab4-clean:~$ lxc config set ui-demo limits.memory=500MiB --project lab4-practice
+vboxuser@lab4-clean:~$ lxc list ui-demo --project lab4-practice -c ns4t,limits.memory:RAM
++---------+---------+----------------------+-----------+--------+
+|  NAME   |  STATE  |         IPV4         |   TYPE    |  RAM   |
++---------+---------+----------------------+-----------+--------+
+| ui-demo | RUNNING | 10.41.169.148 (eth0) | CONTAINER | 500MiB |
++---------+---------+----------------------+-----------+--------+

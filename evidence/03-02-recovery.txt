@@ -1,0 +1,10 @@
+vboxuser@lab4-clean:~$ lxc stop apache --project default --timeout 15
+vboxuser@lab4-clean:~$ lxc start apache --project lab4-practice
+Error: Failed start validation for device "eth0": Instance DNS name "apache" already used on network
+Try `lxc info --show-log apache` for more info
+vboxuser@lab4-clean:~$ lxc list --project lab4-practice -c ns4
++--------+---------+------+
+|  NAME  |  STATE  | IPV4 |
++--------+---------+------+
+| apache | STOPPED |      |
++--------+---------+------+

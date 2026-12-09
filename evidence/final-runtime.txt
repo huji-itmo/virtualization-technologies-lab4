@@ -1,0 +1,112 @@
+6.10.3 LTS
+name: My_GrigorevDavidVladimirovich_fs
+description: ""
+driver: zfs
+status: Created
+config:
+  size: 5GB
+  source: /var/snap/lxd/common/lxd/disks/My_GrigorevDavidVladimirovich_fs.img
+  volatile.initial_source: /var/snap/lxd/common/lxd/disks/My_GrigorevDavidVladimirovich_fs.img
+  zfs.pool_name: My_GrigorevDavidVladimirovich_fs
+used_by:
+- /1.0/images/12a0de07e1683f41b169af0612897eae462efdeb84322281e91724c97e32fe0d
+- /1.0/instances/apache
+- /1.0/instances/apache?project=lab4-practice
+- /1.0/instances/big
+- /1.0/instances/bigbig
+- /1.0/instances/chrome
+- /1.0/instances/demo?project=lab4-practice
+- /1.0/instances/mc?project=lab4-practice
+- /1.0/instances/medium
+- /1.0/instances/nextcloud?project=lab4-practice
+- /1.0/instances/ui-demo?project=lab4-practice
+- /1.0/profiles/default
+locations:
+- none
+name: lxdbr0
+description: ""
+type: bridge
+managed: true
+status: Created
+config:
+  ipv4.address: 10.203.53.1/24
+  ipv4.nat: "true"
+  ipv6.address: none
+used_by:
+- /1.0/instances/apache
+- /1.0/instances/big
+- /1.0/instances/bigbig
+- /1.0/instances/chrome
+- /1.0/instances/medium
+- /1.0/profiles/default
+locations:
+- none
+project: default
+name: lxdbr4
+description: ""
+type: bridge
+managed: true
+status: Created
+config:
+  ipv4.address: 10.41.169.1/24
+  ipv4.nat: "true"
+  ipv6.address: none
+used_by:
+- /1.0/instances/apache?project=lab4-practice
+- /1.0/instances/demo?project=lab4-practice
+- /1.0/instances/mc?project=lab4-practice
+- /1.0/instances/nextcloud?project=lab4-practice
+- /1.0/instances/ui-demo?project=lab4-practice
+- /1.0/profiles/practice-net
+locations:
+- none
+project: default
++--------+---------+----------------------+-----+--------+
+|  NAME  |  STATE  |         IPV4         | CPU |  RAM   |
++--------+---------+----------------------+-----+--------+
+| apache | STOPPED |                      |     |        |
++--------+---------+----------------------+-----+--------+
+| big    | RUNNING | 10.203.53.72 (eth0)  | 2   | 300MiB |
++--------+---------+----------------------+-----+--------+
+| bigbig | STOPPED |                      |     | 800MiB |
++--------+---------+----------------------+-----+--------+
+| chrome | STOPPED |                      |     |        |
++--------+---------+----------------------+-----+--------+
+| medium | RUNNING | 10.203.53.210 (eth0) |     | 200MiB |
++--------+---------+----------------------+-----+--------+
++-----------+---------+----------------------+--------+
+|   NAME    |  STATE  |         IPV4         |  RAM   |
++-----------+---------+----------------------+--------+
+| apache    | RUNNING | 10.41.169.191 (eth0) | 500MiB |
++-----------+---------+----------------------+--------+
+| demo      | RUNNING | 10.41.169.199 (eth0) | 500MiB |
++-----------+---------+----------------------+--------+
+| mc        | RUNNING | 10.41.169.22 (eth0)  | 500MiB |
++-----------+---------+----------------------+--------+
+| nextcloud | RUNNING | 10.41.169.203 (eth0) | 500MiB |
++-----------+---------+----------------------+--------+
+| ui-demo   | RUNNING | 10.41.169.148 (eth0) | 500MiB |
++-----------+---------+----------------------+--------+
+active
+active
+GNU Midnight Commander 4.8.30
+Built with GLib 2.80.0
+{"installed":true,"maintenance":false,"needsDbUpgrade":false,"version":"32.0.15.1","versionstring":"32.0.15","edition":"","productname":"Nextcloud","extendedSupport":false}
+LXD UI HTTP 200
+name: web-profile
+description: ""
+config:
+  limits.cpu: "1"
+  limits.memory: 256MiB
+devices: {}
+used_by: []
+project: default
+name: db-profile
+description: ""
+config:
+  limits.cpu: "2"
+  limits.memory: 512MiB
+devices: {}
+used_by: []
+project: default
+web-profile diff exit=0
