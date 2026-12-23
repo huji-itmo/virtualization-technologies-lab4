@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>LXD · Защита ЛР 04</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 0 5% 80px;
+      max-width: 1180px;
+      background: #f6f6ef;
+      color: #17233b;
+      font: 17px/1.55 system-ui;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      padding: 22px 0;
+      font-weight: 800;
+    }
+    small,
+    label {
+      font: bold 13px monospace;
+      letter-spacing: 1px;
+    }
+    article {
+      background: #17233b;
+      color: white;
+      border-radius: 26px;
+      padding: 4% 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-image: radial-gradient(#ffffff15 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    article small {
+      color: #8df2cb;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing: -0.05em;
+      line-height: 1.04;
+      margin: 18px 0 28px;
+    }
+    svg {
+      width: 37%;
+    }
+    button,
+    summary {
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+    }
+    button {
+      background: #a2f5cf;
+      color: #13223b;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 12px;
+    }
+    button:hover,
+    summary:hover {
+      filter: brightness(0.93);
+      color: #00604f;
+    }
+    nav {
+      justify-content: start;
+      margin: 28px 0 22px;
+      border-bottom: 1px solid #ccd1d4;
+    }
+    nav button {
+      background: none;
+      border-radius: 0;
+      border-bottom: 4px solid transparent;
+    }
+    nav [aria-pressed="true"] {
+      border-color: #168366;
+    }
+    section,
+    details {
+      background: white;
+      border: 1px solid #dddeda;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    details {
+      padding: 0 22px;
+    }
+    summary {
+      padding: 19px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    summary:after {
+      content: "+";
+      margin-left: auto;
+      font-size: 23px;
+    }
+    details[open] summary:after {
+      content: "−";
+    }
+    summary b {
+      font: bold 15px monospace;
+      background: #deeee9;
+      color: #116750;
+      padding: 9px;
+      border-radius: 10px;
+    }
+    p {
+      max-width: 76ch;
+    }
+    code {
+      background: #eef1f6;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    aside {
+      background: #edf1ff;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 15px 0 22px;
+    }
+    h2 {
+      line-height: 1.25;
+      margin-top: 12px;
+    }
+    progress {
+      width: 100%;
+      accent-color: #138464;
+    }
+    section button {
+      margin: 5px 0;
+    }
+    .choice {
+      width: 100%;
+      text-align: left;
+      background: #eff1f6;
+    }
+    .yes {
+      background: #acf1cc;
+    }
+    .no {
+      background: #ffcfbf;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+    label {
+      color: #126554;
+    }
+    input {
+      accent-color: #15765d;
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+    }
+    .row {
+      margin-bottom: 14px;
+    }
+    em {
+      color: #adffda;
+      font-style: normal;
+    }
+    @media (max-width: 680px) {
+      svg {
+        width: 108px;
+        position: absolute;
+        right: 5px;
+        bottom: 8px;
+      }
+      article {
+        position: relative;
+        padding: 26px 18px;
+      }
+      button {
+        padding: 12px;
+        font-size: 15px;
+      }
+      body {
+        font-size: 16px;
+      }
+      details,
+      section {
+        padding-inline: 14px;
+      }
+      summary {
+        gap: 10px;
+      }
+      header small {
+        font-size: 11px;
+      }
+    }
+  @media(max-width:370px){article svg{width:72px}}
+  </style>
+  <header>
+    <span>◈ &nbsp; ЛР / 04</span><small>ТЕХНОЛОГИИ ВИРТУАЛИЗАЦИИ</small>
+  </header>
+  <article>
+    <div>
+      <small>UBUNTU 24.04 &nbsp; / &nbsp; LXD 6.10</small>
+      <h1>Системные<br />контейнеры <em>LXD</em></h1>
+      <button onclick="quiz()">Начать защиту &nbsp; ↗</button>
+    </div>
+    <svg viewBox="0 0 340 248" aria-hidden="true">
+      <defs>
+        <g id="layer" stroke="#14233c" stroke-width="3" stroke-linejoin="round">
+          <path fill="currentColor" d="M27 72 170 6 313 72V99L170 165 27 99Z" />
+          <path fill="#14233c33" d="M27 72 170 138 313 72V99L170 165 27 99Z" />
+          <path
+            fill="none"
+            d="M27 72 170 138 313 72M170 138V165M50 95l26 12M245 117l43-20"
+          />
+          <circle cx="92" cy="114" r="4" fill="white" />
+        </g>
+      </defs>
+      <use href="#layer" y="80" color="#969eff" />
+      <use href="#layer" y="40" color="#ffe598" />
+      <use href="#layer" color="#91f2ca" />
+      <text
+        transform="matrix(1 .46 -1 .46 103 58)"
+        font-family="monospace"
+        font-size="54"
+        font-weight="bold"
+        fill="#17233b"
+      >
+        LXD
+      </text>
+    </svg>
+  </article>
+  <nav>
+    <button onclick="study()">Теория</button
+    ><button onclick="lab()">Стенд</button
+    ><button onclick="quiz()">Защита</button>
+  </nav>
+  <main aria-live="polite"></main>
+  <script>
+    const topics = [
+      [
+        "Контейнер и виртуальная машина",
+        "Контейнер запускает процессы в изолированных окружениях поверх общего\nядра хоста. Виртуальная машина получает виртуальное оборудование и\nзагружает гостевое ядро. За счёт совместного использования ядра расходы\nна запуск и память контейнеров обычно ниже, что увеличивает плотность\nразмещения. Контейнеры подходят для служб, тестовых окружений и сборок.\nВМ позволяют запускать другое ядро или гостевую ОС и дают отдельную\nграницу изоляции на уровне гипервизора.",
+      ],
+      [
+        "Chroot, пространства имён и cgroups",
+        "<code>chroot</code> меняет видимый корень файловой системы процесса. Сам по себе он\nне изолирует процессы, сеть и права. Пространства имён Linux изолируют\nпредставления о PID, сети, точках монтирования, IPC, имени хоста,\nидентификаторах пользователей, иерархии cgroups и часах. Cgroups\nгруппируют процессы для учёта и ограничения ресурсов, например CPU,\nпамяти, ввода-вывода и количества процессов.",
+      ],
+      [
+        "Назначение LXC и LXD",
+        "LXC предоставляет низкоуровневые библиотеки и инструменты для запуска\nсистемных контейнеров Linux, например <code>lxc-start</code> и <code>lxc-attach</code>.\nLXD использует LXC для контейнеров и добавляет управление образами,\nсетями, хранилищами и экземплярами. Клиент LXD называется <code>lxc</code> и\nобращается к демону LXD. Образ служит основой корневой файловой системы\nнового контейнера. Образы хранятся локально или загружаются из\nнастроенного удалённого репозитория.",
+      ],
+      [
+        "Архитектура LXD",
+        "Демон LXD управляет экземплярами и предоставляет REST API. Локальный\nклиент обычно обращается к нему через Unix-сокет, удалённый клиент\nи веб-интерфейс могут обращаться по HTTPS. Конфигурация хранится в\nбазе данных LXD. В кластере общие данные конфигурации реплицируются\nчерез dqlite, а операции выполняются на соответствующих узлах.\nВеб-интерфейс использует API и даёт браузерный доступ к управлению.",
+      ],
+      [
+        "Системные и прикладные контейнеры",
+        "Системный контейнер обычно загружает init-систему и содержит окружение,\nпохожее на установленный дистрибутив. LXD подходит для нескольких служб\nв одном окружении и управления им как отдельной системой. Прикладной\nконтейнер Docker обычно строится вокруг приложения, его основного\nпроцесса и зависимостей. При выборе учитывают необходимость init,\nспособ обновления, длительность жизни экземпляра и устройство поставки.",
+      ],
+      [
+        "Хранилища LXD",
+        "Пул хранения объединяет ресурсы под управлением драйвера, например\nZFS, Btrfs, LVM или dir. LXD создаёт тома для экземпляров и обслуживает\nтома образов согласно возможностям драйвера. Снимок фиксирует состояние\nтома или экземпляра для последующего отката. Возможности быстрого\nклонирования и стоимость снимков зависят от драйвера. Для защиты от\nпотери самого пула резервную копию хранят отдельно.",
+      ],
+      [
+        "Сети LXD",
+        "Управляемый мост соединяет интерфейсы контейнеров с виртуальной сетью.\nDHCP выдаёт адреса, DNS может разрешать имена экземпляров, а NAT позволяет\nвыходить во внешнюю сеть через адрес хоста. Помимо bridge, в LXD доступны\nдругие типы сетей, например OVN, physical, macvlan и SR-IOV. Для входящих\nподключений применяются сетевые перенаправления или устройства\n<code>proxy</code>, связывающие адрес и порт прослушивания с адресом и портом\nназначения.",
+      ],
+      [
+        "Профили и настройки экземпляров",
+        "Профиль объединяет параметры и устройства для нескольких экземпляров.\nТиповой профиль <code>default</code> задаёт базовые устройства, включая корневой\nдиск и сетевой интерфейс, если они настроены при инициализации.\nПрофили применяются в указанном порядке, а локальные настройки\nэкземпляра имеют приоритет. Лимиты CPU и памяти можно проверить\nпо эффективной конфигурации. Часть настроек, включая лимит памяти\nконтейнера, можно менять во время работы при поддержке ядра и LXD.",
+      ],
+      [
+        "Безопасность контейнеров",
+        "В непривилегированном контейнере пространство имён пользователей\nсопоставляет UID и GID контейнера с другими идентификаторами на хосте.\nПоэтому root внутри контейнера обычно соответствует непривилегированному\nUID хоста. В привилегированном контейнере такого переназначения root\nнет, что увеличивает последствия нарушений изоляции. Для разделения\nконтейнеров используются пространства имён, ограничения capabilities,\nфильтры системных вызовов и политики доступа, например AppArmor.",
+      ],
+    ];
+    const cases = [
+      [
+        "Big · 2 CPU / 300 MiB",
+        "Big остановили, задали limits.cpu=2 и limits.memory=300MiB, затем запустили. Внутри free -m показала 300 в графе total. Лимит задаёт потолок потребления, он не резервирует всю память.",
+        "lxc exec big -- free -m",
+      ],
+      [
+        "Small · 7941 → 150 → 800 MiB",
+        "Контейнер оставался RUNNING. Ядро применило новый предел к группе процессов. В top наблюдали систему, в free -m проверяли общий доступный объём. После остановки и переименования в bigbig сохранились описание и 800 MiB.",
+        "lxc config set small limits.memory=800MiB",
+      ],
+      [
+        "Apache · конфликт DNS",
+        "Проект lab4-practice унаследовал профили default. Два apache оказались на одном мосту, где даже остановленный экземпляр сохранял имя. Второй профиль practice-net заменил eth0 и подключил второй Apache к lxdbr4.",
+        "lxc config show apache --expanded --project lab4-practice",
+      ],
+      [
+        "Сеть · NAT включён, выхода нет",
+        "Мост → пересылка на хосте → трансляция адреса → внешняя сеть. На стенде Docker установил FORWARD DROP. Помогло разрешение исходящего и ответного трафика мостов в DOCKER-USER. NAT сам по себе не разрешает пересылку.",
+        "lxc network show lxdbr4",
+      ],
+      [
+        "Nextcloud · путь запроса",
+        "Браузер в VM → 127.0.0.1:8088 → устройство proxy → 127.0.0.1:80 в контейнере. У каждой стороны свой loopback благодаря сетевым пространствам имён. С другой машины нужен путь к слушателю, например SSH-туннель.",
+        "lxc config device show nextcloud --project lab4-practice",
+      ],
+      [
+        "UI · проверка через CLI",
+        "Через SSH-туннель открыли HTTPS-интерфейс LXD и создали ui-demo. CLI видит тот же экземпляр через API демона. Для отчёта можно выбрать столбцы и формат CSV.",
+        "lxc list --project lab4-practice -c nd,limits.memory:RAM -f csv",
+      ],
+      [
+        "Профили · независимая копия",
+        "В web-profile оставили 1 CPU и 256 MiB. После копирования изменили db-profile до 2 CPU и 512 MiB. Сравнение исходного профиля до и после подтверждает независимость копии.",
+        "lxc profile copy web-profile db-profile",
+      ],
+    ];
+    const questions = [
+      [
+        "Нужна система со своим ядром. Что выбрать?",
+        "ВМ с гостевым ядром",
+        "Контейнер с отдельным PID namespace",
+        "Контейнер с собственным init",
+        0,
+      ],
+      [
+        "Как ограничить суммарную RAM группы процессов?",
+        "Через cgroups",
+        "Через chroot",
+        "Через mount namespace",
+        1,
+      ],
+      [
+        "Что изолирует номера процессов?",
+        "PID namespace",
+        "CPU cgroup",
+        "chroot",
+        1,
+      ],
+      [
+        "Кто получает запрос от lxc list?",
+        "Демон LXD",
+        "Утилита lxc-start",
+        "Процесс init контейнера",
+        2,
+      ],
+      [
+        "Как локальный CLI обычно обращается к API?",
+        "Через Unix-сокет",
+        "Через SSH внутри контейнера",
+        "Через мост lxdbr0 по HTTPS",
+        3,
+      ],
+      [
+        "Как запустить несколько служб с привычной init-системой?",
+        "Использовать системный контейнер",
+        "Выделить отдельный пул каждой службе",
+        "Настроить chroot как диспетчер служб",
+        4,
+      ],
+      [
+        "Как восстановиться после потери всего пула ZFS?",
+        "Из копии вне пула",
+        "Из снимка в том же пуле",
+        "Из профиля с корневым диском",
+        5,
+      ],
+      ["Кто выдаёт IPv4 на управляемом мосту?", "DHCP", "DNS", "NAT", 6],
+      [
+        "Профиль задаёт 256 MiB, локально задано 800 MiB. Какой предел действует?",
+        "800 MiB",
+        "256 MiB",
+        "Сумма обоих значений",
+        7,
+      ],
+      [
+        "Почему root контейнера может иметь обычный UID на хосте?",
+        "Работает отображение UID в user namespace",
+        "chroot меняет UID",
+        "AppArmor перенумеровывает пользователей",
+        8,
+      ],
+      [
+        "Что означает 300 в total у Big?",
+        "Видимый предел памяти",
+        "Объём занятой памяти",
+        "Объём зарезервированной физической RAM",
+        9,
+      ],
+      [
+        "Почему Small увидел 800 MiB без перезапуска?",
+        "Ядро обновило лимит cgroup",
+        "LXD заменил образ",
+        "Создалось новое ядро контейнера",
+        10,
+      ],
+      [
+        "Второй apache не запускается даже после остановки первого. Что помогло?",
+        "Отдельный мост через practice-net",
+        "Повторная остановка первого",
+        "Включение NAT на общем мосту",
+        11,
+      ],
+      [
+        "NAT активен, но Docker установил FORWARD DROP. Что проверить?",
+        "Правила пересылки и обратного трафика",
+        "Размер пула ZFS",
+        "Порт интерфейса LXD",
+        12,
+      ],
+      [
+        "Куда proxy отправляет запрос с порта 8088 VM?",
+        "На порт 80 внутри Nextcloud",
+        "На порт 80 самой VM",
+        "На порт 8443 демона",
+        13,
+      ],
+      [
+        "Почему CLI видит созданный в браузере ui-demo?",
+        "Оба клиента используют один демон и проект",
+        "Браузер экспортирует CSV в CLI",
+        "UI создаёт локальную копию образа CLI",
+        14,
+      ],
+      [
+        "В копии db-profile установили 512 MiB. Что стало с исходными 256 MiB?",
+        "Остались без изменений",
+        "Заменились на 512 MiB",
+        "Сбросились до значения default",
+        15,
+      ],
+    ];
+    const main = document.querySelector("main"),
+      nav = document.querySelector("nav");
+    let done = [],
+      queue = [],
+      wrong = [],
+      index = 0,
+      answer;
+    try {
+      done = JSON.parse(localStorage.lxd4 || "[]");
+    } catch {}
+    function show(n, html, scroll = true) {
+      Array.from(nav.children).forEach((b, i) =>
+        b.setAttribute("aria-pressed", i === n),
+      );
+      main.innerHTML = html;
+      if (scroll) nav.scrollIntoView();
+    }
+    function mark(i) {
+      done[i] = !done[i];
+      document.querySelector("#count").textContent =
+        done.filter(Boolean).length;
+      try {
+        localStorage.lxd4 = JSON.stringify(done);
+      } catch {}
+    }
+    function study(scroll = true) {
+      show(
+        0,
+        '<div class="row"><strong>Контрольные вопросы</strong><small><span id="count">' +
+          done.filter(Boolean).length +
+          "</span> / 9</small></div>" +
+          topics
+            .map(
+              ([title, body], i) =>
+                "<details " +
+                (!i ? "open" : "") +
+                "><summary><b>0" +
+                (i + 1) +
+                "</b>" +
+                title +
+                "</summary><p>" +
+                body +
+                "</p><aside>" +
+                tips[i] +
+                '</aside><p><label><input type="checkbox" onchange="mark(' +
+                i +
+                ')" ' +
+                (done[i] ? "checked" : "") +
+                "> Могу объяснить вслух</label></p></details>",
+            )
+            .join(""),
+        scroll,
+      );
+    }
+    const tips = [
+      "Вложенность стенда: физический хост → виртуальная машина Ubuntu → контейнеры. Общее ядро принадлежит Ubuntu в ВМ.",
+      "Запомни три вопроса. Где корень? Что видно? Сколько можно использовать?",
+      "lxc init создаёт экземпляр, lxc launch ещё и запускает его. lxc exec выполняет команду внутри.",
+      "Проследи запрос: lxc list → Unix-сокет → REST API демона → список экземпляров.",
+      "Apache обслуживает HTTP в фоне. Midnight Commander требует интерактивного терминала. Оба можно запустить через окружение системного контейнера.",
+      "На стенде пул ZFS размером 5 GB общий. Каждый экземпляр получает собственный корневой том.",
+      "В разделе «Стенд» разбери два разных направления: исходящий NAT и входящий запрос к Nextcloud.",
+      "lxc config show big --expanded показывает итог с учётом профилей. Для одинакового ключа более поздний профиль имеет приоритет среди профилей.",
+      "Общее ядро остаётся общей границей риска. Доступ к управляющему сокету LXD даёт широкие права на хосте.",
+    ];
+    function lab() {
+      show(
+        1,
+        "<h2>Что произошло на стенде?</h2>" +
+          cases
+            .map(
+              ([t, b, c], i) =>
+                "<details " +
+                (!i ? "open" : "") +
+                "><summary><b>0" +
+                (i + 1) +
+                "</b>" +
+                t +
+                "</summary><p>" +
+                b +
+                "</p><aside><code>" +
+                c +
+                "</code></aside></details>",
+            )
+            .join(""),
+      );
+    }
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function start(list = questions) {
+      queue = shuffle([...list]);
+      index = 0;
+      wrong = [];
+      answer = null;
+      quiz();
+    }
+    function quiz() {
+      if (!queue.length) return start();
+      if (index === queue.length)
+        return show(
+          2,
+          "<section><small>ИТОГ ПОПЫТКИ</small><h2>Верно " +
+            (index - wrong.length) +
+            " из " +
+            index +
+            "</h2>" +
+            (wrong.length
+              ? '<button onclick="start(wrong)">Повторить ошибки</button> '
+              : "Все ответы верны! ") +
+            '<button onclick="start()">Новая попытка</button></section>',
+        );
+      let q = queue[index],
+        ref = q[4],
+        item = ref < 9 ? topics[ref] : cases[ref - 9];
+      if (!q.order) q.order = shuffle([1, 2, 3]);
+      show(
+        2,
+        '<section><div class="row"><small>БИЛЕТ ' +
+          (index + 1) +
+          " / " +
+          queue.length +
+          "</small><small>Верно " +
+          (index - wrong.length + Number(Boolean(answer))) +
+          '</small></div><progress max="' +
+          queue.length +
+          '" value="' +
+          (index + Number(Boolean(answer))) +
+          '"></progress><h2>' +
+          q[0] +
+          "</h2>" +
+          (answer == null
+            ? '<p>Сначала ответь вслух.</p><button onclick="answer=0;quiz()">Показать варианты</button>'
+            : q.order
+                .map(
+                  (i) =>
+                    '<button class="choice ' +
+                    (answer
+                      ? i === 1
+                        ? "yes"
+                        : i === answer
+                          ? "no"
+                          : ""
+                      : "") +
+                    '" ' +
+                    (answer ? "disabled" : "") +
+                    ' onclick="pick(' +
+                    i +
+                    ')">' +
+                    (answer && i === 1 ? "✓ " : answer === i ? "✕ " : "") +
+                    q[i] +
+                    "</button>",
+                )
+                .join("")) +
+          (answer
+            ? "<aside><strong>" +
+              (answer === 1 ? "Верно" : "Ошибка") +
+              " · " +
+              item[0] +
+              "</strong><p>" +
+              item[1] +
+              '</p></aside><button onclick="index++;answer=null;quiz()">' +
+              (index + 1 === queue.length ? "Итоги" : "Дальше →") +
+              "</button>"
+            : "") +
+          "</section>",
+      );
+    }
+    function pick(i) {
+      answer = i;
+      if (i !== 1) wrong.push(queue[index]);
+      quiz();
+    }
+    study(false);
+  </script>
+</html>
